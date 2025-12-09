@@ -1,0 +1,27 @@
+[package]
+name = "beryl"
+version = "0.3.0"
+edition = "2021"
+description = "Zero-syscall TCP I/O engine for Tokio"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/yourusername/beryl"
+keywords = ["tokio", "io-uring", "async", "tcp", "zero-copy"]
+categories = ["asynchronous", "network-programming"]
+
+[lib]
+name = "beryl"
+path = "src/lib.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full", "net", "io-util"] }
+io-uring = { version = "0.6", default-features = false }
+libc = "0.2"
+crossbeam-channel = "0.5"
+futures = "0.3"
+parking_lot = "0.12"
+thiserror = "1.0"
+tracing = "0.1"
+num_cpus = "1.0"
+
+[dev-dependencies]
+tokio-test = "0.4"
